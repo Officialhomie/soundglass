@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Soundglass
 
-## Getting Started
+A liquid-glass card powered by your real Spotify listening data. Your top track's album art is refracted through a WebGL shader as the background — every card is unique to you.
 
-First, run the development server:
+## Setup
+
+### 1. Create a Spotify Developer App
+
+1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard)
+2. Log in and click **Create App**
+3. Fill in:
+   - **App name**: Soundglass (or anything)
+   - **Redirect URI**: `http://localhost:3000/api/auth/callback`
+4. Copy your **Client ID** and **Client Secret**
+
+### 2. Configure environment variables
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Edit `.env.local` and fill in your credentials:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+SPOTIFY_CLIENT_ID=your_client_id_here
+SPOTIFY_CLIENT_SECRET=your_client_secret_here
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Install dependencies and run
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000) and click **Connect Spotify**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploying to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push to GitHub
+2. Import in [vercel.com](https://vercel.com)
+3. Add environment variables in the Vercel dashboard
+4. Update your Spotify App's Redirect URI to `https://your-domain.vercel.app/api/auth/callback`
 
-## Deploy on Vercel
+## Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Liquid-glass WebGL shader with real-time refraction
+- Album art of your #1 most-played track as the background
+- Top 3 artists with genre chips
+- Top 3 tracks with animated waveform bars
+- Live "Now Playing" with animated equaliser bars
+- Draggable card
+- Signature pad — sign and download your card as a PNG
+- Whiteness / frosted glass slider
